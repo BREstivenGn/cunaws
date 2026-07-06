@@ -1,0 +1,11 @@
+flowchart TD
+    A[Inicio: elegir modelo de nube] --> B{Sensibilidad del dato:<br/>financiero/salud critico?}
+    B -- Si --> C[Considerar Privada/Hibrida]
+    B -- No, datos academicos/perfil --> D{Exige la ley residencia<br/>estricta en Colombia?}
+    D -- Si, mandato legal --> C
+    D -- No: Habeas Data sin<br/>residencia obligatoria --> E{Presupuesto disponible}
+    E -- Alto, con capex --> C
+    E -- Limitado, academico --> F{Elasticidad requerida<br/>picos de parciales}
+    F -- Baja, carga estable --> G[Privada podria alcanzar]
+    F -- Alta, picos impredecibles --> H[Nube Publica]
+    H --> I[AWS Free Tier: EC2 + S3 + RDS + Lambda]

@@ -1,0 +1,35 @@
+flowchart TB
+    Internet((Internet))
+
+    subgraph VPC["VPC 10.0.0.0/16"]
+        IGW[Internet Gateway]
+
+        subgraph AZ1["AZ 1"]
+            PubSub1["Subred publica<br/>10.0.0.0/24"]
+            PrivSub1["Subred privada<br/>10.0.10.0/24"]
+            EC2Auth["EC2 t3.micro<br/>auth-service"]
+        end
+
+        subgraph AZ2["AZ 2"]
+            PubSub2["Subred publica<br/>10.0.1.0/24"]
+            PrivSub2["Subred privada<br/>10.0.11.0/24"]
+            EC2Profile["EC2 t3.micro<br/>profile-service"]
+        end
+
+        RDS[("RDS Postgres<br/>db.t3.micro")]
+        LambdaENI["ENIs Lambda<br/>matching/payments/reputation"]
+        S3EP["VPC Endpoint<br/>Gateway a S3"]
+    end
+
+    S3[(S3 bucket<br/>recibos/materiales)]
+
+    Internet -->|80/3000| IGW
+    IGW --> PubSub1 --> EC2Auth
+    IGW --> PubSub2 --> EC2Profile
+    EC2Auth -. SG app-sg .-> RDS
+    EC2Profile -. SG app-sg .-> RDS
+    PrivSub1 --- RDS
+    PrivSub2 --- LambdaENI
+    LambdaENI -. SG lambda-sg .-> RDS
+    LambdaENI --> S3EP --> S3
+    EC2Auth -. SSM Session Manager .-> Internet

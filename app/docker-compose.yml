@@ -1,0 +1,18 @@
+services:
+  auth-service:
+    build: ./services/auth-service
+    ports:
+      - "3001:3000"
+    environment:
+      JWT_SECRET: local-dev-secret
+
+  profile-service:
+    build: ./services/profile-service
+    ports:
+      - "3002:3000"
+    environment:
+      AWS_REGION: us-east-1
+      # Para probar SQS/SNS en local hace falta credenciales AWS reales o LocalStack;
+      # sin ellas, /tutoring-requests y /sessions/:id/complete van a fallar (esperado).
+      SQS_QUEUE_URL: "https://sqs.us-east-1.amazonaws.com/000000000000/placeholder"
+      SNS_TOPIC_ARN: "arn:aws:sns:us-east-1:000000000000:placeholder"

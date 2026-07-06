@@ -1,0 +1,14 @@
+{
+  "name": "cun-profile-service",
+  "version": "1.0.0",
+  "description": "Profile + tutoring-request microservice - CUN Plataforma de Tutorias P2P",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.600.0",
+    "@aws-sdk/client-sqs": "^3.600.0",
+    "express": "^4.19.2"
+  }
+}

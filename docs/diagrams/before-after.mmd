@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Antes["ANTES: Monolito on-prem"]
+        M["Sistema de Bienestar<br/>(un solo servidor)<br/>- Login<br/>- Perfiles<br/>- Matching manual<br/>- Sin pagos formales<br/>- Sin reputacion"]
+    end
+
+    subgraph Despues["DESPUES: Microservicios + Serverless"]
+        Auth["auth-service<br/>(EC2 + Docker)"]
+        Profile["profile-service<br/>(EC2 + Docker)"]
+        Queue[["SQS<br/>tutoring-requests"]]
+        Matching["matching-lambda<br/>(Lambda)"]
+        Topic{{"SNS<br/>session-events"}}
+        Payments["payments-lambda<br/>(Lambda)"]
+        Reputation["reputation-lambda<br/>(Lambda)"]
+
+        Profile --> Queue --> Matching
+        Matching -->|event_type=matched| Topic
+        Topic --> Payments
+        Profile -->|sesion completada| Topic
+        Topic -->|event_type=session_completed| Reputation
+    end
+
+    Antes -.migracion.-> Despues

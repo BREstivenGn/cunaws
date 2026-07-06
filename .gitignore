@@ -1,0 +1,30 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+# .terraform.lock.hcl SI se commitea (pins de version de providers)
+
+# Env / secrets
+.env
+*.pem
+*.key
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python (incluye dependencias vendored por build.sh en app/services/*-lambda)
+__pycache__/
+*.pyc
+*.so
+*.dist-info/
+*.egg-info/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

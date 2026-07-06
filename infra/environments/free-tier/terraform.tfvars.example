@@ -1,0 +1,12 @@
+# Copiar a terraform.tfvars (gitignored) y completar antes de correr `terraform apply`.
+# Las imagenes ya no se configuran acá: Terraform crea los repos ECR
+# (module.storage) y compute los referencia directo por su URL.
+
+project_name = "cun-tutoring"
+aws_region   = "us-east-1"
+
+db_username = "cunadmin"
+db_name     = "tutoring"
+
+# Solo tocar si haces un rebuild y pusheas con un tag distinto de "latest".
+# image_tag = "latest"

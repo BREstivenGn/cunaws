@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-midnight-navy);
+  font-family: var(--font-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-atlassian-blue);
+  text-decoration: none;
+}

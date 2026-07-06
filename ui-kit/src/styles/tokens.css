@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors */
+  --color-atlassian-blue: #1868db;
+  --color-midnight-navy: #101214;
+  --color-carbon-edge: #292a2e;
+  --color-slate-current: #1c2b42;
+  --color-muted-indigo: #42526e;
+  --color-fog-white: #f0f1f2;
+  --color-ash-gray: #b7b9be;
+  --color-taxicab-yellow: #fca700;
+  --color-lavender-wash: #eed7fc;
+  --color-violet: #bf63f3;
+  --color-surface-tinted: #e9f2fe;
+
+  /* Color roles semánticos — https://atlassian.design/foundations/color */
+  --color-success-subtle: #e3fcef;
+  --color-success-bold: #1f845a;
+  --color-warning-subtle: #fff7e0;
+  --color-warning-bold: #7f5f01;
+  --color-danger-subtle: #ffedeb;
+  --color-danger-bold: #c9372c;
+
+  /* Fonts */
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale */
+  --text-caption: 13px;
+  --text-caption--line-height: 1.29;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.4;
+  --text-heading-sm: 24px;
+  --text-heading-sm--line-height: 1.25;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.2;
+  --text-heading-lg: 48px;
+  --text-heading-lg--line-height: 1.14;
+  --text-display: 80px;
+  --text-display--line-height: 1;
+
+  /* Radius — marca (solo bloques marketing: Hero, Lavender, DarkSection, Screenshot, Video) */
+  --radius-brand-nav: 2px;
+  --radius-brand-tags: 10000px;
+  --radius-brand-cards: 20px;
+  --radius-brand-images: 5px;
+  --radius-brand-inputs: 8px;
+  --radius-brand-buttons: 28px;
+
+  /* Radius — foundations (LEY para componentes de producto/UI) */
+  /* https://atlassian.design/foundations/radius */
+  --radius-xsmall: 2px;
+  --radius-small: 4px;
+  --radius-medium: 6px;
+  --radius-large: 8px;
+  --radius-xlarge: 12px;
+  --radius-xxlarge: 16px;
+  --radius-full: 999px;
+
+  /* Elevation — https://atlassian.design/foundations/elevation */
+  --shadow-raised: rgba(9, 30, 66, 0.25) 0px 1px 1px 0px, rgba(9, 30, 66, 0.31) 0px 0px 1px 0px;
+  --shadow-overlay: rgba(9, 30, 66, 0.31) 0px 0px 1px 0px, rgba(9, 30, 66, 0.25) 0px 8px 12px 0px;
+
+  /* Border — https://atlassian.design/foundations/border */
+  --border-width: 1px;
+  --border-width-selected: 2px;
+  --border-width-focused: 2px;
+
+  /* Motion — https://atlassian.design/foundations/motion */
+  --motion-duration-interaction: 100ms;
+  --motion-duration-transition: 250ms;
+  --motion-ease-out-bold: cubic-bezier(0, 0.4, 0, 1);
+  --motion-ease-in-out-bold: cubic-bezier(0.4, 0, 0, 1);
+  --motion-ease-in-practical: cubic-bezier(0.6, 0, 0.8, 0.6);
+  --motion-ease-out-practical: cubic-bezier(0.4, 1, 0.6, 1);
+
+  /* Tipografía UI — https://atlassian.design/foundations/typography (distinta de la escala editorial de marca) */
+  --text-ui-heading-xxl: 32px;
+  --text-ui-heading-xxl--line-height: 2.25rem;
+  --text-ui-heading-xl: 28px;
+  --text-ui-heading-xl--line-height: 2rem;
+  --text-ui-heading-l: 24px;
+  --text-ui-heading-l--line-height: 1.75rem;
+  --text-ui-heading-m: 20px;
+  --text-ui-heading-m--line-height: 1.5rem;
+  --text-ui-heading-s: 16px;
+  --text-ui-heading-s--line-height: 1.25rem;
+  --text-ui-heading-xs: 14px;
+  --text-ui-heading-xs--line-height: 1.25rem;
+  --text-ui-body-l: 16px;
+  --text-ui-body-l--line-height: 1.5rem;
+  --text-ui-body-m: 14px;
+  --text-ui-body-m--line-height: 1.25rem;
+  --text-ui-body-s: 12px;
+  --text-ui-body-s--line-height: 1rem;
+
+  /* Container */
+  --container-page: 1200px;
+
+  /* Tracking */
+  --tracking-display: 0.012em;
+
+  /* Spacing — Atlassian Design System token scale (base unit 8px) */
+  /* https://atlassian.design/foundations/spacing */
+  --spacing-025: 2px;
+  --spacing-050: 4px;
+  --spacing-075: 6px;
+  --spacing-100: 8px;
+  --spacing-150: 12px;
+  --spacing-200: 16px;
+  --spacing-250: 20px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-800: 64px;
+  --spacing-1000: 80px;
+}
+
+.confetti-gradient {
+  background: conic-gradient(
+    rgb(191, 99, 243) 170deg,
+    rgb(252, 167, 0) 171deg,
+    rgb(252, 167, 0) 230deg,
+    rgb(77, 140, 237) 231deg,
+    rgb(77, 140, 237) 360deg
+  );
+}
