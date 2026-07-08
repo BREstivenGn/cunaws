@@ -95,9 +95,9 @@ function App() {
 
         <Section label="Componente" title="Card Container">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-200">
-            <Card title="Planificación">Organizá el trabajo del equipo en un tablero visual.</Card>
-            <Card title="Seguimiento">Rastreá el progreso de cada iniciativa en tiempo real.</Card>
-            <Card title="Reportes">Visualizá métricas clave sin salir del producto.</Card>
+            <Card title="Planificacion">Organiza el trabajo del equipo en un tablero visual.</Card>
+            <Card title="Seguimiento">Rastrea el progreso de cada iniciativa en tiempo real.</Card>
+            <Card title="Reportes">Visualiza metricas clave sin salir del producto.</Card>
           </div>
         </Section>
 
@@ -123,8 +123,8 @@ function App() {
 
       <DarkSection />
 
-      {/* ---------------- Navegación y Layout ---------------- */}
-      <CategoryHeader title="Navegación y Layout" />
+      {/* ---------------- Navegacion y Layout ---------------- */}
+      <CategoryHeader title="Navegacion y Layout" />
 
       <div className="mx-auto max-w-page px-300">
         <Section label="Componente" title="App Bar">
@@ -148,12 +148,12 @@ function App() {
         <Section label="Componente" title="Drawer">
           <Button onClick={() => setDrawerOpen(true)}>Abrir drawer</Button>
           <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-            <h3 className="mb-200 font-display text-heading-sm">Menú</h3>
+            <h3 className="mb-200 font-display text-heading-sm">Menu</h3>
             <List
               items={[
                 { primary: 'Inicio', icon: '⌂' },
                 { primary: 'Proyectos', icon: '▦' },
-                { primary: 'Configuración', icon: '⚙' },
+                { primary: 'Configuracion', icon: '⚙' },
               ]}
             />
           </Drawer>
@@ -163,8 +163,8 @@ function App() {
           <Tabs
             tabs={[
               { label: 'Resumen', content: <p className="text-body text-muted-indigo">Vista general del proyecto.</p> },
-              { label: 'Actividad', content: <p className="text-body text-muted-indigo">Últimos cambios del equipo.</p> },
-              { label: 'Ajustes', content: <p className="text-body text-muted-indigo">Configuración del espacio.</p> },
+              { label: 'Actividad', content: <p className="text-body text-muted-indigo">Ultimos cambios del equipo.</p> },
+              { label: 'Ajustes', content: <p className="text-body text-muted-indigo">Configuracion del espacio.</p> },
             ]}
           />
         </Section>
@@ -174,13 +174,13 @@ function App() {
         </Section>
 
         <Section label="Componente" title="Breadcrumbs">
-          <Breadcrumbs items={['Inicio', 'Proyectos', 'Tutorías P2P']} />
+          <Breadcrumbs items={['Inicio', 'Proyectos', 'Tutorias P2P']} />
         </Section>
 
         <Section label="Componente" title="Container, Box, Stack, Grid">
           <Stack gap="200">
             <Box className="rounded-medium bg-surface-tinted px-150 py-100 text-ui-body-s text-atlassian-blue">
-              Box — wrapper genérico
+              Box — wrapper generico
             </Box>
             <Stack direction="row" gap="100">
               <Chip label="Stack row" />
@@ -209,7 +209,7 @@ function App() {
 
         <Section label="Componente" title="Button Group">
           <ButtonGroup>
-            <Button variant="ghost">Día</Button>
+            <Button variant="ghost">Dia</Button>
             <Button variant="ghost">Semana</Button>
             <Button variant="ghost">Mes</Button>
           </ButtonGroup>
@@ -222,7 +222,7 @@ function App() {
         <Section label="Componente" title="Checkbox, Radio Group, Switch">
           <div className="flex flex-wrap gap-400">
             <Checkbox label="Notificarme por email" defaultChecked />
-            <RadioGroup options={['Público', 'Privado']} />
+            <RadioGroup options={['Publico', 'Privado']} />
             <Switch label="Modo oscuro" />
           </div>
         </Section>
@@ -244,15 +244,15 @@ function App() {
         </Section>
       </div>
 
-      {/* ---------------- Retroalimentación y Datos ---------------- */}
-      <CategoryHeader title="Retroalimentación y Datos" />
+      {/* ---------------- Retroalimentacion y Datos ---------------- */}
+      <CategoryHeader title="Retroalimentacion y Datos" />
 
       <div className="mx-auto max-w-page px-300">
         <Section label="Componente" title="Alert">
           <Stack gap="100">
-            <Alert severity="info">Tu sesión se guarda automáticamente.</Alert>
-            <Alert severity="success">Cambios publicados con éxito.</Alert>
-            <Alert severity="warning">Tu plan vence en 3 días.</Alert>
+            <Alert severity="info">Tu sesion se guarda automaticamente.</Alert>
+            <Alert severity="success">Cambios publicados con exito.</Alert>
+            <Alert severity="warning">Tu plan vence en 3 dias.</Alert>
             <Alert severity="error">No se pudo conectar con el servidor.</Alert>
           </Stack>
         </Section>
@@ -282,7 +282,7 @@ function App() {
               </>
             }
           >
-            Esta acción no se puede deshacer. ¿Confirmás que querés eliminar el proyecto?
+            Esta accion no se puede deshacer. Confirmas que quieres eliminar el proyecto?
           </Dialog>
         </Section>
 
@@ -307,9 +307,9 @@ function App() {
           <Table
             columns={['Tutor', 'Materia', 'Estado']}
             rows={[
-              ['Ana Pérez', 'Cálculo I', 'Activo'],
-              ['Bruno Díaz', 'Física II', 'Pendiente'],
-              ['Carla Ruiz', 'Programación', 'Activo'],
+              ['Ana Perez', 'Calculo I', 'Activo'],
+              ['Bruno Diaz', 'Fisica II', 'Pendiente'],
+              ['Carla Ruiz', 'Programacion', 'Activo'],
             ]}
           />
         </Section>
@@ -317,14 +317,14 @@ function App() {
         <Section label="Componente" title="List">
           <List
             items={[
-              { primary: 'Sesión con Ana', secondary: 'Hoy, 16:00', icon: '◷' },
+              { primary: 'Sesion con Ana', secondary: 'Hoy, 16:00', icon: '◷' },
               { primary: 'Pago recibido', secondary: 'Ayer', icon: '$' },
-              { primary: 'Nueva reseña', secondary: 'Hace 2 días', icon: '★' },
+              { primary: 'Nueva resena', secondary: 'Hace 2 dias', icon: '★' },
             ]}
           />
         </Section>
 
-        <Section label="Componente" title="Badge (notificación)">
+        <Section label="Componente" title="Badge (notificacion)">
           <div className="flex gap-300">
             <NotificationBadge count={3}>
               <Avatar initials="AP" />
@@ -342,16 +342,16 @@ function App() {
       <div className="mx-auto max-w-page px-300">
         <Section label="Componente" title="Paper">
           <Paper>
-            <p className="text-body text-muted-indigo">Superficie elevada genérica, sin estructura de Card.</p>
+            <p className="text-body text-muted-indigo">Superficie elevada generica, sin estructura de Card.</p>
           </Paper>
         </Section>
 
         <Section label="Componente" title="Accordion">
           <Accordion
             items={[
-              { title: '¿Cómo funciona el matching?', content: 'El algoritmo empareja estudiante y tutor según materia y disponibilidad.' },
-              { title: '¿Cómo se paga una sesión?', content: 'El pago se simula al finalizar cada sesión confirmada.' },
-              { title: '¿Cómo se calcula la reputación?', content: 'Ambas partes se califican mutuamente después de cada sesión.' },
+              { title: '¿Como funciona el matching?', content: 'El algoritmo empareja estudiante y tutor segun materia y disponibilidad.' },
+              { title: '¿Como se paga una sesion?', content: 'El pago se simula al finalizar cada sesion confirmada.' },
+              { title: '¿Como se calcula la reputacion?', content: 'Ambas partes se califican mutuamente despues de cada sesion.' },
             ]}
           />
         </Section>
@@ -378,7 +378,7 @@ function App() {
 
         <Section label="Componente" title="Tooltip">
           <Tooltip label="Editar tarea">
-            <Button variant="ghost">Hover acá</Button>
+            <Button variant="ghost">Hover aca</Button>
           </Tooltip>
         </Section>
       </div>
@@ -392,7 +392,7 @@ function App() {
           {portalVisible && (
             <Portal>
               <div className="fixed right-200 bottom-200 z-50 rounded-medium bg-midnight-navy px-200 py-150 text-white shadow-overlay">
-                Renderizado vía Portal
+                Renderizado via Portal
                 <button className="ml-150 text-taxicab-yellow" onClick={() => setPortalVisible(false)}>
                   Cerrar
                 </button>
@@ -419,7 +419,7 @@ function App() {
         <Section label="Componente" title="Click-Away Listener">
           <ClickAwayListener onClickAway={() => setAwayCount((c) => c + 1)}>
             <div className="inline-block rounded-medium border border-carbon-edge px-200 py-150 text-ui-body-m text-midnight-navy">
-              Hacé click afuera de esta caja — clicks detectados: {awayCount}
+              Hace click afuera de esta caja — clicks detectados: {awayCount}
             </div>
           </ClickAwayListener>
         </Section>

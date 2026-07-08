@@ -1,0 +1,31 @@
+/* NOTA (copia local, no upstream): envuelto en @layer base. Tailwind v4 pone
+   sus utilidades en @layer utilities; CSS sin capa siempre gana sobre CSS con
+   capa (sin importar especificidad), asi que un reset "h2 { margin: 0 }" sin
+   @layer anulaba SIEMPRE las utilidades de espaciado (mb, gap) aplicadas a
+   h1/h2/h3/p, sin importar que token se usara. Con @layer base, las
+   utilidades (mas especificas en la cascada de capas) pueden sobreescribir
+   el reset. */
+@layer base {
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-midnight-navy);
+    font-family: var(--font-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-atlassian-blue);
+    text-decoration: none;
+  }
+}

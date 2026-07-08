@@ -1,0 +1,46 @@
+[
+  {
+    "sessionId": "demo-0001-est001-calculo",
+    "studentId": "est-001",
+    "studentName": "Ana Maria Torres",
+    "tutorId": "t1",
+    "tutorName": "Camila Restrepo",
+    "subject": "Calculo",
+    "status": "completed",
+    "studentRating": 5,
+    "comment": "Excelente explicacion de limites",
+    "createdAt": "2026-07-01T14:00:00.000Z"
+  },
+  {
+    "sessionId": "demo-0002-est001-programacion",
+    "studentId": "est-001",
+    "studentName": "Ana Maria Torres",
+    "tutorId": "t2",
+    "tutorName": "Andres Pena",
+    "subject": "Programacion",
+    "status": "matched",
+    "createdAt": "2026-07-04T09:30:00.000Z"
+  },
+  {
+    "sessionId": "demo-0003-est002-fisica",
+    "studentId": "est-002",
+    "studentName": "Carlos Mendoza",
+    "tutorId": "t3",
+    "tutorName": "Valentina Gomez",
+    "subject": "Fisica",
+    "status": "matched",
+    "createdAt": "2026-07-05T16:15:00.000Z"
+  },
+  {
+    "sessionId": "demo-0004-est002-ingles",
+    "studentId": "est-002",
+    "studentName": "Carlos Mendoza",
+    "tutorId": "t4",
+    "tutorName": "Santiago Herrera",
+    "subject": "Ingles",
+    "status": "completed",
+    "studentRating": 4,
+    "comment": "Muy buena sesion de conversacion",
+    "createdAt": "2026-06-28T10:00:00.000Z"
+  }
+]

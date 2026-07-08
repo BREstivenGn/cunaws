@@ -1,0 +1,5 @@
+# Copiar a terraform.tfvars (gitignored) antes de correr `terraform apply`.
+# Root independiente de infra/environments/free-tier — state propio, no lo toca.
+
+project_name = "cun-tutoring-web"
+aws_region   = "us-east-1"

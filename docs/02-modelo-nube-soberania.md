@@ -1,6 +1,6 @@
-# 2. Modelo de nube y soberanía de datos (Guías 3 y 8)
+# 2. Modelo de nube y soberania de datos (Guias 3 y 8)
 
-## 2.1 Flujo de decisión
+## 2.1 Flujo de decision
 
 ```mermaid
 flowchart TD
@@ -18,30 +18,30 @@ flowchart TD
 
 (fuente editable: [diagrams/decision-flow.mmd](diagrams/decision-flow.mmd))
 
-## 2.2 Evaluación de criterios
+## 2.2 Evaluacion de criterios
 
-| Criterio | Evaluación para CUN Tutorías P2P | Conclusión |
+| Criterio | Evaluacion para CUN Tutorias P2P | Conclusion |
 |---|---|---|
-| Sensibilidad del dato | Perfiles de estudiantes/tutores, sesiones, pagos simulados. Media — no es dato financiero regulado (SFC) ni historia clínica. | No exige privada |
-| Marco regulatorio | Ley 1581 de 2012 (Habeas Data): exige consentimiento y seguridad, **no** exige que el dato resida físicamente en Colombia. | Nube pública es viable |
-| Presupuesto | Proyecto académico/piloto institucional, sin CAPEX disponible para datacenter propio. | Público (free tier) es la única opción realista |
-| Elasticidad | Demanda de tutorías se dispara en semanas de parciales, es impredecible por sede. | Favorece elasticidad de nube pública sobre capacidad fija |
+| Sensibilidad del dato | Perfiles de estudiantes/tutores, sesiones, pagos simulados. Media — no es dato financiero regulado (SFC) ni historia clinica. | No exige privada |
+| Marco regulatorio | Ley 1581 de 2012 (Habeas Data): exige consentimiento y seguridad, **no** exige que el dato resida fisicamente en Colombia. | Nube publica es viable |
+| Presupuesto | Proyecto academico/piloto institucional, sin CAPEX disponible para datacenter propio. | Publico (free tier) es la unica opcion realista |
+| Elasticidad | Demanda de tutorias se dispara en semanas de parciales, es impredecible por sede. | Favorece elasticidad de nube publica sobre capacidad fija |
 
-**Conclusión: modelo público (AWS).** Una nube híbrida o privada tendría sentido si CUN manejara datos financieros regulados o exigencia legal de residencia — no es el caso de este piloto de tutorías.
+**Conclusion: modelo publico (AWS).** Una nube hibrida o privada tendria sentido si CUN manejara datos financieros regulados o exigencia legal de residencia — no es el caso de este piloto de tutorias.
 
-## 2.3 Elección de región
+## 2.3 Eleccion de region
 
-| Región | Ventaja | Desventaja |
+| Region | Ventaja | Desventaja |
 |---|---|---|
-| `us-east-1` (N. Virginia) — **elegida** | Mismos límites de free tier, mayor disponibilidad de servicios (todas las features de Lambda/RDS/SNS están ahí primero), costo por hora más bajo | Mayor latencia física a Colombia (~80-120ms) |
-| `sa-east-1` (São Paulo) | Menor latencia a Colombia (~40-60ms) | Precios ~20-25% más altos en EC2/RDS, algunos servicios llegan después |
+| `us-east-1` (N. Virginia) — **elegida** | Mismos limites de free tier, mayor disponibilidad de servicios (todas las features de Lambda/RDS/SNS estan ahi primero), costo por hora mas bajo | Mayor latencia fisica a Colombia (~80-120ms) |
+| `sa-east-1` (Sao Paulo) | Menor latencia a Colombia (~40-60ms) | Precios ~20-25% mas altos en EC2/RDS, algunos servicios llegan despues |
 
-Para un piloto académico donde la latencia de un formulario web no es crítica, `us-east-1` maximiza el presupuesto free tier. Si el proyecto pasara a producción con miles de usuarios concurrentes en tiempo real, se reevaluaría `sa-east-1`.
+Para un piloto academico donde la latencia de un formulario web no es critica, `us-east-1` maximiza el presupuesto free tier. Si el proyecto pasara a produccion con miles de usuarios concurrentes en tiempo real, se reevaluaria `sa-east-1`.
 
-## 2.4 Soberanía de datos — qué se guarda y dónde
+## 2.4 Soberania de datos — que se guarda y donde
 
-- **RDS (us-east-1):** perfiles, sesiones, pagos simulados, ratings. Cifrado en reposo (`storage_encrypted = true`) y en tránsito (TLS).
-- **S3 (us-east-1):** recibos de pago (PDF) y materiales de sesión. Bucket privado, bloqueo de acceso público, política que deniega tráfico sin TLS.
-- Ningún dato sale de la cuenta/región de AWS; no hay transferencia a terceros países vía este stack.
+- **RDS (us-east-1):** perfiles, sesiones, pagos simulados, ratings. Cifrado en reposo (`storage_encrypted = true`) y en transito (TLS).
+- **S3 (us-east-1):** recibos de pago (PDF) y materiales de sesion. Bucket privado, bloqueo de acceso publico, politica que deniega trafico sin TLS.
+- Ningun dato sale de la cuenta/region de AWS; no hay transferencia a terceros paises via este stack.
 
-Ver [03-arquitectura-red.md](03-arquitectura-red.md) para el diseño de red que aísla estos datos.
+Ver [03-arquitectura-red.md](03-arquitectura-red.md) para el diseno de red que aisla estos datos.

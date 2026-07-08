@@ -1,0 +1,10 @@
+[
+  { "tutorId": "t1", "name": "Camila Restrepo", "subjects": ["Calculo", "Algebra"], "rating": 4.8, "available": true },
+  { "tutorId": "t2", "name": "Andres Pena", "subjects": ["Programacion", "Bases de Datos"], "rating": 4.6, "available": true },
+  { "tutorId": "t3", "name": "Valentina Gomez", "subjects": ["Fisica", "Calculo"], "rating": 4.9, "available": true },
+  { "tutorId": "t4", "name": "Santiago Herrera", "subjects": ["Ingles"], "rating": 4.5, "available": true },
+  { "tutorId": "t5", "name": "Laura Ortiz", "subjects": ["Bases de Datos", "Programacion"], "rating": 4.7, "available": true },
+  { "tutorId": "t6", "name": "Juan Sebastian Rojas", "subjects": ["Algebra", "Calculo"], "rating": 4.4, "available": true },
+  { "tutorId": "t7", "name": "Maria Fernanda Lopez", "subjects": ["Fisica"], "rating": 4.6, "available": true },
+  { "tutorId": "t8", "name": "Daniel Castro", "subjects": ["Ingles", "Programacion"], "rating": 4.3, "available": true }
+]
